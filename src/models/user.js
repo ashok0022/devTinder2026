@@ -1,0 +1,55 @@
+const mongoose = require("mongoose");
+const validator = require("validator");
+
+const userSchema = new mongoose.Schema(
+  {
+    firstName: {
+      type: String,
+      required: true,
+      minlength: 3,
+      maxlength: 20,
+    },
+    lastName: {
+      type: String,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true, //trim is used to remove the whitespace from the beginning and end of the string
+      validate(value) {
+        if (!validator.isEmail(value)) {
+          throw new Error("Invalid email");
+        }
+      },
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+    age: {
+      type: Number,
+      min: 18,
+    },
+    gender: {
+      type: String,
+      validate(value) {
+        if (value !== "male" && value !== "female") {
+          throw new Error("Gender must be either male or female");
+        }
+      },
+    },
+    about: {
+      type: String,
+      default: "this is about default",
+    },
+    skills: {
+      type: [String],
+    },
+  },
+  { timestamps: true },
+);
+
+const User = mongoose.model("User", userSchema); //  mongoose model should start with capital letter
+module.exports = User;
