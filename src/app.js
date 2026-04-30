@@ -37,10 +37,15 @@ app.post("/login", async (req, res) => {
     throw new Error("Invalid password");
   } else {
     //create a jwt token
-    const token = jwt.sign({ _id: user._id }, "Dev@tinder123");
+    // const token = jwt.sign({ _id: user._id }, "Dev@tinder123", {
+    //   expiresIn: "1d",
+    // });
+    const token = user.getJwtToken();
 
     //add token to cookie and send it to the client
-    res.cookie("token", token);
+    res.cookie("token", token, {
+      expires: new Date(Date.now() + 1000 * 60 * 60 * 24),
+    });
     res.send("Login successful");
   }
 });
