@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const validator = require("validator");
+const jwt = require("jsonwebtoken");
 
 const userSchema = new mongoose.Schema(
   {
@@ -51,11 +52,10 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-userSchema.methods.getJwtToken = async function () {
-  const token = jwt.sign({ _id: this._id }, "Dev@tinder123", {
+userSchema.methods.getJwtToken = function () {
+  return jwt.sign({ _id: this._id }, "Dev@tinder123", {
     expiresIn: "1d",
   });
-  return token;
 };
 
 const User = mongoose.model("User", userSchema); //  mongoose model should start with capital letter

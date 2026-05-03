@@ -8,7 +8,8 @@ const userAuth = async (req, res, next) => {
     if (!token) {
       throw new Error("Token not found");
     }
-    const decodedMessage = await jwt.verify(token, "Dev@tinder123"); //verify the token
+
+    const decodedMessage = jwt.verify(token, "Dev@tinder123");
     const userId = decodedMessage._id;
     const user = await User.findById(userId);
 
@@ -19,7 +20,7 @@ const userAuth = async (req, res, next) => {
     req.user = user;
     next();
   } catch (error) {
-    res.status(401).send("Unauthorized");
+    res.status(401).send("Unauthorized" + error.message);
   }
 };
 
