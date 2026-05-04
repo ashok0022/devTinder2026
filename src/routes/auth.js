@@ -44,4 +44,9 @@ authRouter.post("/login", async (req, res) => {
   }
 });
 
+authRouter.post("/logout", async (req, res) => {
+  res.clearCookie("token"); //clear the token from the cookie
+  res.send("Logout successful");
+});
+
 module.exports = authRouter;
