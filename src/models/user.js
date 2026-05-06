@@ -16,7 +16,7 @@ const userSchema = new mongoose.Schema(
     email: {
       type: String,
       required: true,
-      unique: true,
+      unique: true, // auto index is created on the email field because of the unique constraint
       lowercase: true,
       trim: true, //trim is used to remove the whitespace from the beginning and end of the string
       validate(value) {
@@ -51,6 +51,9 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+// compound index to speed up the search by first name and last name together
+userSchema.index({ firstName: 1, lastName: 1 });
 
 userSchema.methods.getJwtToken = function () {
   return jwt.sign({ _id: this._id }, "Dev@tinder123", {
