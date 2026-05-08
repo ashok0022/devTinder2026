@@ -5,10 +5,12 @@ const connectionRequestSchema = new mongoose.Schema(
     fromUserId: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
+      ref: "User", // ref is used to reference the User model
     },
     toUserId: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
+      ref: "User", // ref is used to reference the User model
     },
     status: {
       type: String,
@@ -27,14 +29,14 @@ const connectionRequestSchema = new mongoose.Schema(
 connectionRequestSchema.index({ fromUserId: 1, toUserId: 1 });
 
 // pre-save middleware to check if the from user id is the same as the to user id
-connectionRequestSchema.pre("save", function (next) {
+connectionRequestSchema.pre("save", function () {
   const connectionRequest = this;
 
   if (connectionRequest.fromUserId.equals(connectionRequest.toUserId)) {
     throw new Error("You cannot send a connection request to yourself");
   }
 
-  next();
+  // next(); removed in mongoose 9
 });
 
 const ConnectionRequestModel = new mongoose.model(

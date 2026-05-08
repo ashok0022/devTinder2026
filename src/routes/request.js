@@ -4,6 +4,7 @@ const requestRouter = express.Router();
 const ConnectionRequest = require("../models/connectionRequest");
 const User = require("../models/user");
 
+// sender sends a connection request to the receiver
 requestRouter.post(
   "/request/send/:status/:toUserId",
   userAuth,
@@ -57,6 +58,47 @@ requestRouter.post(
       const data = await connectionRequest.save();
       res.json({
         message: "Connection request sent successfully",
+        data,
+      });
+    } catch (error) {
+      res.status(400).json({
+        message: error.message,
+      });
+    }
+  },
+);
+
+// receiver reviews the connection request
+requestRouter.post(
+  "/request/review/:status/:requestId",
+  userAuth,
+  async (req, res) => {
+    try {
+      const loggedInUser = req.user;
+      const { status, requestId } = req.params;
+
+      const allowedStatuses = ["accepted", "rejected"];
+      if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({
+          message: "Invalid status",
+        });
+      }
+
+      const connectionRequest = await ConnectionRequest.findOne({
+        _id: requestId, // request id is the id of the connection request
+        toUserId: loggedInUser._id, // logged in user is the receiver
+        status: "interested", // interested status is the status of the connection request
+      });
+      if (!connectionRequest) {
+        return res.status(400).json({
+          message: "Connection request not found",
+        });
+      }
+
+      connectionRequest.status = status;
+      const data = await connectionRequest.save();
+      res.json({
+        message: "Connection request" + status + " successfully",
         data,
       });
     } catch (error) {
