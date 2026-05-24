@@ -40,12 +40,18 @@ authRouter.post("/login", async (req, res) => {
     res.cookie("token", token, {
       expires: new Date(Date.now() + 1000 * 60 * 60 * 24),
     });
-    res.send("Login successful");
+    res.send({
+      message: "Login successful",
+      user,
+    });
   }
 });
 
 authRouter.post("/logout", async (req, res) => {
-  res.clearCookie("token"); //clear the token from the cookie
+  // res.clearCookie("token"); //clear the token from the cookie
+  res.cookie("token", null, {
+    expires: new Date(Date.now()),
+  });
   res.send("Logout successful");
 });
 
