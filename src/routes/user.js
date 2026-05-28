@@ -11,7 +11,7 @@ userRouter.get("/user/requests/received", userAuth, async (req, res) => {
     const connectionRequests = await ConnectionRequest.find({
       toUserId: loggedInUser._id,
       status: "interested",
-    }).populate("fromUserId", "firstName,lastName age gender"); // populate is used to populate the fromUserId field with the firstName and lastName fields of the User model
+    }).populate("fromUserId", "firstName lastName age gender"); // populate is used to populate the fromUserId field with the firstName and lastName fields of the User model
     res.json({
       message: "Connection requests fetched successfully",
       data: connectionRequests,
@@ -33,8 +33,8 @@ userRouter.get("/user/connections", userAuth, async (req, res) => {
         { toUserId: loggedInUser._id, status: "accepted" },
       ],
     })
-      .populate("fromUserId", "firstName,lastName age gender")
-      .populate("toUserId", "firstName,lastName age gender");
+      .populate("fromUserId", "firstName lastName age gender")
+      .populate("toUserId", "firstName lastName age gender");
 
     const data = connections.map((row) => {
       if (row.fromUserId._id.equals(loggedInUser._id)) {
