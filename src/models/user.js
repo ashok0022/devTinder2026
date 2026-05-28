@@ -13,6 +13,11 @@ const userSchema = new mongoose.Schema(
     lastName: {
       type: String,
     },
+    photoUrl: {
+      type: String,
+      default:
+        "https://files.reva.ac.in/uploads/faculty_images/6555dda53f4471700126117.jpg",
+    },
     email: {
       type: String,
       required: true,
